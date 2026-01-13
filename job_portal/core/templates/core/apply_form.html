@@ -1,0 +1,31 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <h2 align="center">Apply for {{ job.title }} at {{ job.company }} </h2>
+
+    <form method="post" enctype="multipart/form-data" class="job-card">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 15px;">
+            <label for="name">Full Name:</label><br>
+            <input type="text" name="name" id="name" required style="width: 90%; padding: 8px;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="email">Email Address:</label><br>
+            <input type="email" name="email" id="email" required style="width: 90%; padding: 8px;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="resume">Upload Resume (PDF/Doc):</label><br>
+            <input type="file" name="resume" id="resume" required>
+        </div>
+
+        <button type="submit" class="btn">Submit Application</button>
+    </form>
+    
+    <br>
+    <a href="{% url 'job_list' %}">← Back to Jobs</a>
+</div>
+{% endblock %}

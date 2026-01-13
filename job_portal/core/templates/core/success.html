@@ -1,0 +1,11 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="job-card" style="text-align: center; padding: 50px;">
+    <h1 style="color: green;">Application Submitted!</h1>
+    <p>Thanks for applying to <strong>{{ job.title }}</strong>.</p>
+    <p>We have received your resume.</p>
+    <br>
+    <a href="{% url 'job_list' %}" class="btn">View More Jobs</a>
+</div>
+{% endblock %}
